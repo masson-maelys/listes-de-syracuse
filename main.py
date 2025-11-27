@@ -1,11 +1,14 @@
 #### Fonctions secondaires
-
-
+"""
+Module pour calculer et visualiser la suite de Syracuse,
+temps de vol et altitude maximale.
+"""
 # imports
+import math
 from plotly.graph_objects import Scatter, Figure
-
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
+    """Affiche la suite de Syracuse avec Plotly."""
     title = "Syracuse" + " (n = " + str(lsyr[0]) + " )"
     fig = Figure({  'layout':   { 'title': {'text': title},
                                 'xaxis': {'title': {'text':"x"}},
@@ -19,7 +22,6 @@ def syr_plot(lsyr):
     fig.add_trace(t)
     fig.show()
     # fig.write_html('fig.html', include_plotlyjs='cdn')
-    return None
 #######################
 
 def syracuse_l(n):
@@ -32,8 +34,15 @@ def syracuse_l(n):
         list: la suite de Syracuse de source n
     """
 
-    # votre code ici 
-    l = [ ]
+    # votre code ici
+    l = [n]
+    while n!=1:
+        if n%2==0:
+            n=n//2
+        else:
+            n=3*n+1
+        l.append(n)
+
     return l
 
 def temps_de_vol(l):
@@ -45,10 +54,9 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
     # votre code ici
 
-    n = 0
+    n = len(l)-1
     return n
 
 def temps_de_vol_en_altitude(l):
@@ -62,9 +70,11 @@ def temps_de_vol_en_altitude(l):
     """
 
     # votre code ici
-
-    n = 0
-    return n
+    u0 = l[0]
+    for idx, elem in enumerate(l):
+        if elem<u0:
+            return idx-1
+    return None
 
 
 def altitude_maximale(l):
@@ -76,10 +86,11 @@ def altitude_maximale(l):
     Returns:
         int: l'altitude maximale
     """
-    
     # votre code ici
-    
-    n = 0
+    n=-math.inf
+    for elem in l:
+        if max(n,elem)==elem:
+            n=elem
     return n
 
 
@@ -87,11 +98,11 @@ def altitude_maximale(l):
 
 
 def main():
-
+    """fonction main"""
     # vos appels à la fonction secondaire ici
     lsyr = syracuse_l(15)
     syr_plot(lsyr)
-    print(temps_de_vol(lsyr))
+    print("Temps de vol", temps_de_vol(lsyr))
     print(temps_de_vol_en_altitude(lsyr))
     print(altitude_maximale(lsyr))
 
